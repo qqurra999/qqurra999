@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 card p-4 shadow border-0" style="border-radius: 20px;">
+            <h2 class="fw-bold text-center mb-4">Rejestracja</h2>
+            <form method="POST">
+                <div class="mb-3"><label>Imię i Nazwisko</label><input type="text" name="name" class="form-control" required></div>
+                <div class="mb-3"><label>Email</label><input type="email" name="email" class="form-control" required></div>
+                <div class="mb-3"><label>Hasło</label><input type="password" name="password" class="form-control" required></div>
+                <div class="mb-3"><label>Adres</label><input type="text" name="address" class="form-control" required></div>
+                <button type="submit" class="btn btn-success w-100 rounded-pill py-2">ZAREJESTRUJ SIĘ</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

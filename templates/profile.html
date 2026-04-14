@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg p-4" style="border-radius: 20px;">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center border-end">
+                        <img src="https://ui-avatars.com/api/?name={{ user.name | replace(' ', '+') }}&background=6d4c41&color=fff&size=150" class="rounded-circle mb-3 shadow">
+                        <h4 class="fw-bold m-0">{{ user.name }}</h4>
+                        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mt-2">{{ user.rank }}</span>
+                    </div>
+                    
+                    <div class="col-md-8 px-5">
+                        <h5 class="text-muted text-uppercase small fw-bold">Twoje Bonusy (Ziarna)</h5>
+                        <div class="d-flex align-items-center mb-4">
+                            <h1 class="display-1 fw-bold text-success m-0" id="pointCounter">{{ user.points }}</h1>
+                            <span class="fs-2 ms-3">☕</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="mb-1 fw-bold">📍 Adres dostawy/biura:</p>
+                            <p class="text-muted">{{ user.address }}</p>
+                        </div>
+
+                        <div class="p-3 bg-light rounded-3 d-flex align-items-center justify-content-between border shadow-sm">
+                            <div>
+                                <p class="m-0 fw-bold">Twoja karta lojalnościowa</p>
+                                <p class="small text-muted m-0">ID: {{ user.qr_code }}</p>
+                            </div>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data={{ user.qr_code }}" class="img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert mt-4 text-center p-4 border-0 shadow-sm" style="background-color: #fff9f0;">
+                <h5 class="fw-bold">Jak zbierać punkty?</h5>
+                <p class="m-0">Za każde wydane 10 PLN otrzymasz 1 ziarno. Zbierz 10 ziaren, aby odebrać dowolną kawę za darmo!</p>
+                <a href="/menu" class="btn btn-outline-success mt-3 rounded-pill px-4">Zrób pierwszy zakup</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

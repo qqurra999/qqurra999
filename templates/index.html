@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section text-center text-white d-flex align-items-center justify-content-center" 
+     style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600'); 
+            height: 500px; background-size: cover; background-position: center;">
+    <div class="container">
+        <h1 class="display-1 fw-bold mb-3" style="font-family: 'Playfair Display', serif;">135 COFFEE SHOP</h1>
+        <p class="fs-3 mb-4">Rzemieślnicza kawa. Pyszne jedzenie. Najlepsza atmosfera.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="/menu" class="btn btn-light btn-lg px-5 py-3 fw-bold rounded-pill">ZOBACZ MENU</a>
+            <a href="/profile" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold rounded-pill">MOJE BONUSY</a>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5 pb-5">
+    <div class="row g-4">
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm category-card">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500" class="card-img-top" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center p-4">
+                    <h3 class="fw-bold">📜 Nasze Menu</h3>
+                    <p class="text-muted">Kawa, desery i pyszne bajgle na słono.</p>
+                    <a href="/menu" class="btn btn-primary w-100 rounded-pill py-2 mt-2" style="background-color: #3e2723; border:none;">Zamów teraz</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm category-card" style="background-color: #fdf5e6;">
+                <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=500" class="card-img-top" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center p-4">
+                    <h3 class="fw-bold">👤 Moje Konto</h3>
+                    <p class="text-muted">Twoje punkty, bonusy i karta lojalnościowa.</p>
+                    <a href="/profile" class="btn btn-dark w-100 rounded-pill py-2 mt-2">Otwórz profil</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm category-card">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500" class="card-img-top" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center p-4">
+                    <h3 class="fw-bold">🎓 Szkolenia</h3>
+                    <p class="text-muted">Warsztaty Latte Art dla każdego od 100 zł.</p>
+                    <a href="/szkolenia" class="btn btn-outline-dark w-100 rounded-pill py-2 mt-2">Zapisz się</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm category-card">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4">💳</h1>
+                    <h4 class="fw-bold">Szybka Płatność</h4>
+                    <p class="text-muted">Finalizuj swoje zamówienie online.</p>
+                    <a href="/checkout" class="btn btn-success w-100 rounded-pill mt-3 py-2">Przejdź do kasy</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm category-card">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4">📞</h1>
+                    <h4 class="fw-bold">Kontakt</h4>
+                    <p class="text-muted">Masz pytania? Chętnie pomożemy.</p>
+                    <a href="/contact" class="btn btn-outline-dark w-100 rounded-pill mt-3 py-2">Napisz do nas</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm category-card text-white" style="background-color: #6d4c41;">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4">📍</h1>
+                    <h4 class="fw-bold">Lokalizacja</h4>
+                    <p class="opacity-75">Wrocław, Rynek 1. Zapraszamy!</p>
+                    <span class="badge bg-light text-dark py-2 px-3 rounded-pill mt-2">08:00 - 21:00</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .category-card { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+    .category-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; }
+</style>
+{% endblock %}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | 135 COFFEE SHOP</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2b1b17; /* Глубокий кофейный */
+            --secondary-color: #6d4c41; /* Теплый коричневый */
+            --accent-color: #d7ccc8; /* Кремовый */
+            --success-btn: #1b5e20; /* Темно-зеленый для кнопок */
+            --transition-speed: 0.4s;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fdfaf7;
+            color: #2b1b17;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: var(--primary-color) !important;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #fff !important;
+        }
+        .nav-link {
+            color: var(--accent-color) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            transition: var(--transition-speed);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .nav-link:hover {
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+
+        .side-cart {
+            position: fixed;
+            top: 0;
+            right: -450px; 
+            width: 400px;
+            height: 100%;
+            background: white;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.3);
+            z-index: 3000;
+            transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .side-cart.open { right: 0; }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2999;
+            display: none;
+        }
+        .cart-overlay.show { display: block; }
+
+        /* Элементы внутри корзины */
+        .cart-item-box {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- КНОПКИ --- */
+        .btn-custom {
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50px;
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #4e342e;
+            transform: scale(1.05);
+            color: #fff;
+        }
+
+        /* --- ФУТЕР --- */
+        footer {
+            background-color: #1a0f0d;
+            color: #d7ccc8;
+            padding: 50px 0;
+            margin-top: auto;
+        }
+
+        /* Уведомления Flash */
+        .alert {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">☕ 135 COFFEE</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Główna</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/szkolenia">Szkolenia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Kontakt</a></li>
+                </ul>
+                
+                <div class="d-flex align-items-center gap-2">
+                    {% if session.get('user_email') %}
+                        <a href="/profile" class="btn btn-outline-light btn-sm rounded-pill px-3">👤 Profil</a>
+                        <a href="/logout" class="btn btn-danger btn-sm rounded-pill px-3">Wyloguj</a>
+                    {% else %}
+                        <a href="/login" class="btn btn-outline-light btn-sm rounded-pill px-3">Zaloguj</a>
+                        <a href="/register" class="btn btn-custom btn-sm">Dołącz</a>
+                    {% endif %}
+                    
+                    <button class="btn btn-warning fw-bold rounded-pill ms-2" id="cartOpenBtn">
+                        🛒 <span id="cartCountBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="side-cart" id="sideCart">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold m-0">Twoje zamówienie</h3>
+            <button class="btn-close" id="cartCloseBtn"></button>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-grow-1 overflow-auto">
+            <p class="text-center text-muted mt-5">Twoja torba jest pusta...</p>
+        </div>
+
+        <div class="border-top pt-4 mt-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fs-5 fw-bold">Do zapłaty:</span>
+                <span class="fs-4 fw-bold text-success" id="cartTotalDisplay">0.00 PLN</span>
+            </div>
+            
+            <div class="payment-methods text-center mb-4 opacity-75">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Blik_logo.webp" height="25" class="mx-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" height="15" class="mx-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" height="25" class="mx-2">
+            </div>
+
+            <a href="/checkout" class="btn btn-success w-100 btn-lg rounded-pill fw-bold py-3 shadow">
+                PRZEJDŹ DO KASY
+            </a>
+        </div>
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <h4 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;">135 COFFEE SHOP</h4>
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
+                    <p class="fw-bold text-uppercase small">Lokalizacja</p>
+                    <p class="small opacity-75">Rynek 1, Wrocław<br>50-068 Polska</p>
+                </div>
+                <div class="col-md-4 mb-3 border-start border-end border-secondary">
+                    <p class="fw-bold text-uppercase small">Godziny otwarcia</p>
+                    <p class="small opacity-75">Pn-Pt: 08:00 - 21:00<br>Sb-Nd: 09:00 - 22:00</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <p class="fw-bold text-uppercase small">Kontakt</p>
+                    <p class="small opacity-75">kontakt@135coffee.pl<br>+48 123 456 789</p>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <p class="small m-0 opacity-50">&copy; {{ current_year }} 135 COFFEE SHOP. Wszystkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        const sideCart = document.getElementById('sideCart');
+        const overlay = document.getElementById('cartOverlay');
+
+        document.getElementById('cartOpenBtn').onclick = () => { sideCart.classList.add('open'); overlay.classList.add('show'); };
+        document.getElementById('cartCloseBtn').onclick = () => { sideCart.classList.remove('open'); overlay.classList.remove('show'); };
+        overlay.onclick = () => { sideCart.classList.remove('open'); overlay.classList.remove('show'); };
+
+        function addToCart(name, price) {
+            cart.push({ name, price: parseFloat(price) });
+            total += parseFloat(price);
+            
+            localStorage.setItem('cartTotal', total.toFixed(2));
+            
+            updateCartUI();
+            
+            sideCart.classList.add('open');
+            overlay.classList.add('show');
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartCountBadge');
+            const totalDisplay = document.getElementById('cartTotalDisplay');
+
+            badge.innerText = cart.length;
+            totalDisplay.innerText = total.toFixed(2) + " PLN";
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted mt-5">Twoja torba jest pusta...</p>';
+            } else {
+                container.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item-box">
+                        <div>
+                            <span class="fw-bold d-block">${item.name}</span>
+                            <small class="text-muted">Kawa rzemieślnicza</small>
+                        </div>
+                        <span class="fw-bold text-success">${item.price.toFixed(2)} PLN</span>
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5 py-4">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-4" style="color: var(--primary-color);">Menu & Zamówienia Online</h1>
+        <p class="lead text-muted">Wybierz swoje ulubione pozycje i odbierz je bez kolejki!</p>
+    </div>
+
+    <h3 class="fw-bold mb-4" style="color: var(--secondary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px;">☕ Nasza Kawa</h3>
+    <div class="row g-4 mb-5">
+        {% for item in coffees %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm h-100 border-0">
+                <img src="{{ item.img }}" class="card-img-top" alt="{{ item.name }}" style="border-radius: 15px 15px 0 0;">
+                <div class="card-body d-flex flex-column text-center p-4">
+                    <h5 class="card-title fw-bold">{{ item.name }}</h5>
+                    <p class="card-text text-muted flex-grow-1">{{ item.desc }}</p>
+                    <h5 class="text-success fw-bold fs-4">{{ item.price }} PLN</h5>
+                    <button class="btn btn-custom mt-3 py-2 fw-bold" onclick="addToCart('{{ item.name }}', {{ item.price }})">
+                        Dodaj do koszyka
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 class="fw-bold mb-4" style="color: var(--secondary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px;">🥪 Śniadania i Na Słono</h3>
+    <div class="row g-4 mb-5">
+        {% for item in savory %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm h-100 border-0">
+                <img src="{{ item.img }}" class="card-img-top" alt="{{ item.name }}" style="border-radius: 15px 15px 0 0;">
+                <div class="card-body d-flex flex-column text-center p-4">
+                    <h5 class="card-title fw-bold">{{ item.name }}</h5>
+                    <p class="card-text text-muted flex-grow-1">{{ item.desc }}</p>
+                    <h5 class="text-success fw-bold fs-4">{{ item.price }} PLN</h5>
+                    <button class="btn btn-custom mt-3 py-2 fw-bold" onclick="addToCart('{{ item.name }}', {{ item.price }})">
+                        Dodaj do koszyka
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 class="fw-bold mb-4" style="color: var(--secondary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px;">🍰 Coś Słodkiego</h3>
+    <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm h-100 border-0 text-center p-3">
+                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500" class="card-img-top rounded" alt="Sernik">
+                <h6 class="fw-bold mt-3">Sernik z malinami</h6>
+                <p class="small text-muted">Domowy, kremowy sernik.</p>
+                <span class="text-success fw-bold">22 PLN</span>
+                <button class="btn btn-outline-dark btn-sm mt-2 rounded-pill" onclick="addToCart('Sernik', 22)">Dodaj</button>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm h-100 border-0 text-center p-3">
+                <img src="https://images.unsplash.com/photo-1623341214825-9f4f963727da?w=500" class="card-img-top rounded" alt="Croissant">
+                <h6 class="fw-bold mt-3">Croissant Pistacjowy</h6>
+                <p class="small text-muted">Prawdziwa włoska pistacja.</p>
+                <span class="text-success fw-bold">17 PLN</span>
+                <button class="btn btn-outline-dark btn-sm mt-2 rounded-pill" onclick="addToCart('Croissant Pistacja', 17)">Dodaj</button>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm h-100 border-0 text-center p-3">
+                <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=500" class="card-img-top rounded" alt="Brownie">
+                <h6 class="fw-bold mt-3">Brownie Czekoladowe</h6>
+                <p class="small text-muted">Mocno czekoladowe.</p>
+                <span class="text-success fw-bold">16 PLN</span>
+                <button class="btn btn-outline-dark btn-sm mt-2 rounded-pill" onclick="addToCart('Brownie', 16)">Dodaj</button>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm h-100 border-0 text-center p-3">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" class="card-img-top rounded" alt="Donut">
+                <h6 class="fw-bold mt-3">Pączek Rzemieślniczy</h6>
+                <p class="small text-muted">Z konfiturą różaną.</p>
+                <span class="text-success fw-bold">12 PLN</span>
+                <button class="btn btn-outline-dark btn-sm mt-2 rounded-pill" onclick="addToCart('Pączek', 12)">Dodaj</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-light p-4 rounded-4 mb-5 shadow-sm border">
+        <h4 class="fw-bold mb-3">✨ Personalizacja</h4>
+        <div class="d-flex flex-wrap gap-3">
+            <button class="btn btn-white border shadow-sm" onclick="addToCart('Mleko roślinne', 3)">+ Mleko owsiane (3 PLN)</button>
+            <button class="btn btn-white border shadow-sm" onclick="addToCart('Syrop smakowy', 2)">+ Syrop waniliowy (2 PLN)</button>
+            <button class="btn btn-white border shadow-sm" onclick="addToCart('Dodatkowe Espresso', 5)">+ Extra Shot (5 PLN)</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
